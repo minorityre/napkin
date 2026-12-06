@@ -15,6 +15,7 @@ When it's done, send them all in one clean message.
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 ![Electron 45](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
 ![No account, no analytics](https://img.shields.io/badge/no%20account-no%20analytics-2ea44f)
+[![MIT License](https://img.shields.io/badge/license-MIT-6E7BF2)](LICENSE)
 
 [Website](https://napkin-landing-one.vercel.app) · [Download](#install) · [Shortcuts](#shortcuts) · [Build from source](#build-from-source) · [Español](README.es.md)
 
@@ -176,6 +177,10 @@ AGENTS.md          notes for coding agents working on Napkin (Spanish)
 ```
 
 Working on Napkin with an agent? Give it `METAPROMPT.md` first. It's the whole spec, including what's deliberately out of scope.
+
+## License
+
+[MIT](LICENSE). The Figtree font in `src/renderer/fonts` keeps its own [SIL Open Font License](src/renderer/fonts/Figtree-LICENSE.txt).
 
 ---
 

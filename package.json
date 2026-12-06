@@ -6,6 +6,7 @@
   "author": "Napkin",
   "main": "src/main/main.js",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "start": "electron .",
     "check": "node --check src/main/main.js && node --check src/main/store.js && node --check src/main/clipboard.js && node --check src/main/sender.js && node --check src/main/ai.js && node --check src/main/context.js && node --check src/main/transcribe.js && node --check src/main/preload.js",

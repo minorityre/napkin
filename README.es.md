@@ -64,3 +64,7 @@ En la carpeta de datos de la app (Ajustes → Abrir carpeta de datos): `napkin.j
 - `npx electron dev/selftest.js <carpeta-de-prueba>`: prueba de humo del proceso principal (toca el portapapeles y lo restaura).
 - `npx electron dev/sendtest.js <carpeta-de-prueba>`: prueba "Enviar" contra dos ventanas de chat falsas y un Bloc de notas que abre y cierra ella misma (ventana elegida aunque otra esté delante, minimizada, inexistente). Solo pega en sus propias ventanas.
 - Variables de desarrollo: `NAPKIN_USER_DATA`, `NAPKIN_THEME=light|dark`, `NAPKIN_SHOT=<png>`, `NAPKIN_EVAL=<js>`, `NAPKIN_MAIN_EVAL=<js>` (en el proceso principal; sirve para simular ratón y teclado con `win.webContents.sendInputEvent`), `NAPKIN_SHOT_QUIT=1`.
+
+## Licencia
+
+[MIT](LICENSE). La fuente Figtree de `src/renderer/fonts` tiene su propia licencia, la [SIL Open Font License](src/renderer/fonts/Figtree-LICENSE.txt).
