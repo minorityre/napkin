@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Tray mark without a tile, like other monochrome taskbar icons: the napkin outline and
+       its blue drop of ink. GLYPH is replaced with white (dark taskbar) or near-black (light
+       taskbar) by dev/make-icons.js. -->
+  <g fill="none" stroke="GLYPH" stroke-width="92" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 110H606L914 418V700A92 92 0 0 1 822 792H500L250 960V792H196A92 92 0 0 1 104 700V202A92 92 0 0 1 196 110Z"/>
+    <path d="M606 110V346A72 72 0 0 0 678 418H914"/>
+  </g>
+  <circle cx="420" cy="452" r="108" fill="#4C6BFF"/>
+</svg>

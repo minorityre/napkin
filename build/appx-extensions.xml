@@ -1,0 +1,4 @@
+
+        <desktop:Extension Category="windows.startupTask" Executable="app\Napkin.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="NapkinStartup" Enabled="true" DisplayName="Napkin" />
+        </desktop:Extension>

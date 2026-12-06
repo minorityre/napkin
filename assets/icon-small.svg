@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- The 3D napkin simplified for 16-40 px: same paper, thickness and blue drop, bigger and with less detail. -->
+  <defs>
+    <linearGradient id="face" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4E5EB"/>
+    </linearGradient>
+    <radialGradient id="ink" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#AFBEFF"/>
+      <stop offset="0.45" stop-color="#5874FF"/>
+      <stop offset="1" stop-color="#2A3ECF"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="992" height="992" rx="240" fill="#1C1C1E"/>
+  <path d="M300 204H620L830 414V676A86 86 0 0 1 744 762H464L304 880L340 762H300A86 86 0 0 1 214 676V290A86 86 0 0 1 300 204Z"
+        transform="translate(14 36)" fill="#8D8E98"/>
+  <path d="M300 204H620L830 414V676A86 86 0 0 1 744 762H464L304 880L340 762H300A86 86 0 0 1 214 676V290A86 86 0 0 1 300 204Z" fill="url(#face)"/>
+  <path d="M620 204V380A34 34 0 0 0 654 414H830Z" fill="#C7C8D1"/>
+  <circle cx="470" cy="500" r="108" fill="url(#ink)"/>
+</svg>

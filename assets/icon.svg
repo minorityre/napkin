@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Napkin, 3D and minimal: a thick paper napkin lit from the top left, its corner folded
+       over, a fold underneath that becomes a message tail, and one glossy blue drop of ink. -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E2E31"/>
+      <stop offset="1" stop-color="#111113"/>
+    </linearGradient>
+    <radialGradient id="plateSheen" cx="0.3" cy="0.05" r="0.85">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F2F2F5"/>
+      <stop offset="1" stop-color="#E1E2E8"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A7A8B2"/>
+      <stop offset="1" stop-color="#7C7D88"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDFDFE"/>
+      <stop offset="1" stop-color="#C9CAD3"/>
+    </linearGradient>
+    <radialGradient id="ink" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#C3CEFF"/>
+      <stop offset="0.35" stop-color="#6A84FF"/>
+      <stop offset="0.8" stop-color="#3048E0"/>
+      <stop offset="1" stop-color="#2236B8"/>
+    </radialGradient>
+    <filter id="ground" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="faceClip">
+      <path id="faceShape" d="M364 286H582L728 432V618A66 66 0 0 1 662 684H448L344 766L370 684H364A66 66 0 0 1 298 618V352A66 66 0 0 1 364 286Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Tile -->
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="url(#plate)"/>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="url(#plateSheen)"/>
+  <rect x="65.5" y="65.5" width="893" height="893" rx="210.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="3"/>
+
+  <g transform="translate(512 530) scale(1.12) translate(-512 -524)">
+    <!-- Contact shadow on the tile -->
+    <path d="M364 286H582L728 432V618A66 66 0 0 1 662 684H448L344 766L370 684H364A66 66 0 0 1 298 618V352A66 66 0 0 1 364 286Z"
+          transform="translate(26 58)" fill="#000000" opacity="0.55" filter="url(#ground)"/>
+    <!-- Paper thickness -->
+    <path d="M364 286H582L728 432V618A66 66 0 0 1 662 684H448L344 766L370 684H364A66 66 0 0 1 298 618V352A66 66 0 0 1 364 286Z"
+          transform="translate(8 22)" fill="url(#side)"/>
+    <!-- Top face -->
+    <path d="M364 286H582L728 432V618A66 66 0 0 1 662 684H448L344 766L370 684H364A66 66 0 0 1 298 618V352A66 66 0 0 1 364 286Z" fill="url(#face)"/>
+    <g clip-path="url(#faceClip)">
+      <!-- Shadow the folded corner casts on the paper -->
+      <path d="M582 286V420A26 26 0 0 0 608 446H728Z" transform="translate(-14 18)" fill="#3A3C55" opacity="0.28" filter="url(#soft)"/>
+      <!-- Light along the top edge -->
+      <path d="M364 288H582" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+    </g>
+    <!-- Folded corner -->
+    <path d="M582 286V420A26 26 0 0 0 608 446H728Z" fill="url(#flap)"/>
+    <path d="M582 286L728 432" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
+
+    <!-- A single drop of blue ink -->
+    <ellipse cx="494" cy="548" rx="70" ry="22" fill="#1B2A9E" opacity="0.28" filter="url(#soft)"/>
+    <circle cx="482" cy="500" r="62" fill="url(#ink)"/>
+    <ellipse cx="462" cy="474" rx="22" ry="14" fill="#FFFFFF" opacity="0.75" transform="rotate(-30 462 474)"/>
+  </g>
+</svg>

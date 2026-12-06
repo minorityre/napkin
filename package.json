@@ -1,0 +1,104 @@
+{
+  "name": "napkin",
+  "productName": "Napkin",
+  "version": "0.1.0",
+  "description": "A floating notepad for your next prompt to an AI coding agent.",
+  "author": "Napkin",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/main/store.js && node --check src/main/clipboard.js && node --check src/main/sender.js && node --check src/main/ai.js && node --check src/main/context.js && node --check src/main/transcribe.js && node --check src/main/preload.js",
+    "icons": "electron dev/make-icons.js",
+    "dist": "electron-builder --win",
+    "dist:store": "node dev/dist-store.js",
+    "store-assets": "electron dev/make-appx-assets.js",
+    "pack": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.12.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "5.3.0",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "app.napkin",
+    "productName": "Napkin",
+    "copyright": "Napkin",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/node_modules/**/*.{d.ts,d.mts,d.cts,map,md,mjs}",
+      "!**/node_modules/@anthropic-ai/sdk/src/**"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "es",
+      "es-419"
+    ],
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "Napkin",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Napkin",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Napkin-Setup-${version}.exe"
+    },
+    "appx": {
+      "applicationId": "Napkin",
+      "displayName": "Napkin: Prompt Notepad",
+      "publisherDisplayName": "Armand PIXELWOLF",
+      "backgroundColor": "transparent",
+      "languages": [
+        "en-US"
+      ],
+      "artifactName": "Napkin-${version}-store.${ext}",
+      "customExtensionsPath": "build/appx-extensions.xml",
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.19045.0",
+      "identityName": "ArmandPIXELWOLF.NapkinPromptNotepad",
+      "publisher": "CN=0722FED3-EB51-4105-B35E-633FDBD2AF12"
+    },
+    "portable": {
+      "artifactName": "Napkin-${version}-portable.exe"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ]
+    },
+    "appxManifestCreated": "./dev/appx-manifest.js"
+  }
+}

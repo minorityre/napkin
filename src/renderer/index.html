@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:; font-src 'self'; connect-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napkin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="bar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Proyectos"></div>
+      <button class="icon-btn add" id="newProjectBtn" data-icon="plus" aria-label="Nuevo proyecto" title="Nuevo proyecto"></button>
+      <span class="bar-spacer"></span>
+      <button class="icon-btn" id="historyBtn" data-icon="clock" aria-label="Historial" title="Historial (Ctrl+H)"></button>
+      <button class="icon-btn" id="pinBtn" data-icon="pin" aria-label="Mantener visible al cambiar de ventana" aria-pressed="true" title="Mantener visible"></button>
+      <button class="icon-btn" id="settingsBtn" data-icon="sliders" aria-label="Ajustes" title="Ajustes (Ctrl+,)"></button>
+    </header>
+
+    <main class="list" id="list">
+      <div class="items" id="items"></div>
+      <div class="marquee" id="marquee" hidden></div>
+      <div class="drop-line" id="dropLine" hidden></div>
+    </main>
+    <div class="drag-pill" id="dragPill" hidden></div>
+
+    <section class="history" id="history" hidden></section>
+
+    <section class="improve" id="improve" hidden aria-live="polite">
+      <div class="improve-head">
+        <span class="improve-title"><span data-icon="sparkles"></span>Mejorado</span>
+        <div class="segmented" id="typeChips" role="group" aria-label="Tipo de mensaje">
+          <button data-type="tarea">Tarea</button>
+          <button data-type="respuesta">Respuesta</button>
+          <button data-type="nota">Nota</button>
+        </div>
+      </div>
+      <div class="improve-body" id="improveBody"></div>
+      <div class="improve-media" id="improveMedia"></div>
+      <div class="improve-foot">
+        <span class="improve-status" id="improveStatus"></span>
+        <button class="btn ghost" id="improveDiscard">Descartar <span class="kbd">Esc</span></button>
+        <button class="btn primary" id="improveAccept">Usar este <span class="kbd">Enter</span></button>
+      </div>
+    </section>
+
+    <div class="bar-slot" id="slot">
+      <div class="actions" id="actions" hidden>
+        <span class="count" id="selCount"></span>
+        <span class="bar-spacer"></span>
+        <button class="btn ghost" id="improveBtn" title="Mejorar (Ctrl+E)"><span data-icon="sparkles"></span>Mejorar</button>
+        <button class="btn ghost" id="copyBtn" title="Copiar (Ctrl+C)"><span data-icon="copy"></span>Copiar</button>
+        <div class="split" id="sendSplit">
+          <button class="btn primary split-main" id="sendBtn" title="Enviar al chat activo (Ctrl+Enter)"><span data-icon="send"></span><span class="send-label" id="sendLabel">Enviar</span></button>
+          <button class="btn primary split-more" id="sendMore" data-icon="chevron" aria-haspopup="menu" aria-label="Elegir dónde enviar" title="Elegir dónde enviar (Ctrl+Shift+Enter)" hidden></button>
+        </div>
+      </div>
+      <div class="confirm" id="confirm" hidden>
+        <span class="confirm-text" id="confirmText">Copiado. ¿Lo marcas como enviado?</span>
+        <span class="bar-spacer"></span>
+        <button class="btn ghost" id="confirmNo">No <span class="kbd">Esc</span></button>
+        <button class="btn primary" id="confirmYes">Sí <span class="kbd">Enter</span></button>
+      </div>
+    </div>
+
+    <footer class="composer">
+      <div class="note-target" id="noteTarget" hidden>
+        <img id="noteThumb" alt="">
+        <span id="noteLabel">Escribe sobre esta imagen</span>
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="composer-hint" id="composerHint" hidden></div>
+      <div class="field" id="field">
+        <textarea id="input" rows="1" placeholder="Escribe una idea…" spellcheck="false" aria-label="Escribe una idea"></textarea>
+        <span class="rec-time" id="recTime" hidden></span>
+        <button class="icon-btn mic" id="micBtn" data-icon="mic" aria-label="Dictar" title="Dictar (Ctrl+M)"></button>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="menu" id="projectMenu" role="menu" hidden></div>
+    <div class="menu send-menu" id="sendMenu" role="menu" aria-label="Enviar a" hidden></div>
+
+    <section class="sheet" id="settings" hidden aria-label="Ajustes">
+      <div class="sheet-body">
+        <h2>Ajustes</h2>
+
+        <div class="group">
+          <h3 class="color-head">Color <span class="accent-name" id="accentName"></span></h3>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Color de la app"></div>
+        </div>
+
+        <div class="group">
+          <h3>Mejorar con Claude</h3>
+          <label class="row">
+            <span class="label">Clave de API de Anthropic</span>
+            <input type="password" id="setAnthropicKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+          </label>
+          <p class="hint" id="anthropicKeyHint"></p>
+          <label class="row">
+            <span class="label">Modelo</span>
+            <select id="setModel"></select>
+          </label>
+        </div>
+
+        <div class="group">
+          <h3>Dictado</h3>
+          <label class="row">
+            <span class="label">Servicio</span>
+            <select id="setVoiceProvider">
+              <option value="none">Ninguno (usa Win+H del sistema)</option>
+              <option value="groq">Groq, Whisper turbo</option>
+              <option value="openai">OpenAI, gpt-4o-mini-transcribe</option>
+            </select>
+          </label>
+          <label class="row" id="voiceKeyRow">
+            <span class="label">Clave del servicio</span>
+            <input type="password" id="setVoiceKey" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="hint" id="voiceKeyHint"></p>
+        </div>
+
+        <div class="group">
+          <h3>General</h3>
+          <label class="check">
+            <input type="checkbox" id="setOpenAtLogin">
+            <span>Abrir Napkin al iniciar sesión</span>
+          </label>
+          <p class="hint" id="startupHint" hidden>Napkin se abre al iniciar Windows. Para quitarlo: Configuración de Windows › Aplicaciones › Inicio.</p>
+          <label class="check">
+            <input type="checkbox" id="setShowInTaskbar">
+            <span>Mostrar en la barra de tareas</span>
+          </label>
+          <label class="row">
+            <span class="label">Idioma</span>
+            <select id="setLanguage">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <p class="hint">Atajo para mostrar u ocultar: <span class="kbd" id="hotkeyLabel">Ctrl+Shift+D</span></p>
+          <p class="hint">Las claves se guardan cifradas en este equipo. Tus notas no salen de él salvo cuando usas Mejorar o el dictado.
+            <button class="link" id="openDataDir">Abrir carpeta de datos</button></p>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn ghost" id="settingsClose">Cerrar</button>
+        <button class="btn primary" id="settingsSave">Guardar</button>
+      </div>
+    </section>
+
+    <section class="viewer" id="viewer" hidden aria-label="Imagen en grande">
+      <div class="viewer-bar">
+        <span class="viewer-count" id="viewerCount">Imagen</span>
+        <span class="bar-spacer"></span>
+        <button class="icon-btn" id="viewerCopy" data-icon="copy" aria-label="Copiar imagen" title="Copiar imagen (Ctrl+C)"></button>
+        <button class="icon-btn" id="viewerOpen" data-icon="external" aria-label="Abrir con el visor del sistema" title="Abrir con el visor del sistema"></button>
+        <button class="icon-btn" id="viewerReveal" data-icon="folder" aria-label="Mostrar en la carpeta" title="Mostrar en la carpeta"></button>
+        <button class="icon-btn" id="viewerClose" data-icon="x" aria-label="Cerrar" title="Cerrar (Esc)"></button>
+      </div>
+      <div class="viewer-stage" id="viewerStage"><img id="viewerImg" alt="" draggable="false"></div>
+      <button class="viewer-nav prev" id="viewerPrev" data-icon="chevronLeft" aria-label="Imagen anterior" title="Anterior (←)"></button>
+      <button class="viewer-nav next" id="viewerNext" data-icon="chevronRight" aria-label="Imagen siguiente" title="Siguiente (→)"></button>
+      <p class="viewer-caption" id="viewerCaption" hidden></p>
+    </section>
+
+    <div class="drop" id="drop" hidden><span>Suelta para añadir</span></div>
+    <div class="dock-hint" id="dockHint" hidden>Suelta para anclarla al borde</div>
+    <div class="rz rz-l" data-edge="l" aria-hidden="true"></div>
+    <div class="rz rz-r" data-edge="r" aria-hidden="true"></div>
+    <div class="rz rz-b" data-edge="b" aria-hidden="true"></div>
+    <div class="rz rz-bl" data-edge="bl" aria-hidden="true"></div>
+    <div class="rz rz-br" data-edge="br" aria-hidden="true"></div>
+  </div>
+
+  <div class="mini" id="mini" hidden>
+    <button class="mini-tile" id="miniTile" aria-label="Abrir Napkin" title="Abrir Napkin (arrástralo para moverlo)">
+      <svg class="mini-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.5 3.5h8.6l6.4 6.4v6.2a2 2 0 0 1-2 2h-7.2l-5 3.5v-3.5h-.8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/>
+          <path d="M14.1 3.5v4.9a1.5 1.5 0 0 0 1.5 1.5h4.9"/>
+        </g>
+        <circle cx="10.2" cy="10.6" r="2.4" fill="var(--dot)"/>
+      </svg>
+    </button>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
